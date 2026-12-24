@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "product": "AD&C",
   "track": "installer",
-  "latest_version": "1.6.0",
+  "latest_version": "1.7.0",
   "releases": [
     {
       "from_version": "1.3.10",
@@ -297,6 +297,35 @@
         }
       ],
       "instruction_url": "https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/blob/main/docs/updates/upgrade-1.5.8-to-1.6.0.md"
+    },
+    {
+      "from_version": "1.6.0",
+      "to_version": "1.7.0",
+      "title": "秘書標準の表示・点検を看板方式ダッシュボード生成と索引チェック／システム図ツールへ統一",
+      "summary": "秘書ダッシュボードは構造化データから生成ツールで看板方式の単一HTMLを生成しPDF化しない。索引欠落チェック／基本システム図生成はツールで一括実行し、失敗時はFAILEDとして記録して0件・完了としない。索引への自動追記はしない。既存データ・定期タスクは保持。",
+      "changes": [
+        {
+          "target": "秘書Playbook（正本）",
+          "kind": "追記",
+          "detail": "看板方式ダッシュボード生成（構造化データ→単一HTML、失敗時は従来HTMLで代替し記録）と、索引チェック／システム図のツール実行・失敗時記録を標準として明記"
+        },
+        {
+          "target": "秘書日々の確認",
+          "kind": "方式統一",
+          "detail": "表示と点検を実行AIの手作業ではなく生成ツールで行う。定期タスク数・実施時刻・報告の骨格は変更しない"
+        },
+        {
+          "target": "START_HERE.md／registry.json",
+          "kind": "安全な版更新",
+          "detail": "本人承認・実データでの生成／実行確認・保存後読戻しがPASSした場合のみ導入版を1.7.0へ。既存ID・fileId・履歴を保持"
+        },
+        {
+          "target": "ツール実体",
+          "kind": "環境依存",
+          "detail": "配置と実行コマンドは導入先環境に合わせて用意する。個人環境固有のパスを標準にせず、用意できない環境では従来方式を続けNOT_RUNと記録"
+        }
+      ],
+      "instruction_url": "https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/blob/main/docs/updates/upgrade-1.6.0-to-1.7.0.md"
     }
   ]
 }
