@@ -317,12 +317,12 @@
         {
           "target": "START_HERE.md／registry.json",
           "kind": "安全な版更新",
-          "detail": "本人承認・実データでの生成／実行確認・保存後読戻しがPASSした場合のみ導入版を1.7.0へ。既存ID・fileId・履歴を保持"
+          "detail": "本人承認に加え、実データでのダッシュボード生成・索引チェック／システム図実行と、秘書Playbookの保存・読戻しがすべてPASSした場合のみ導入版を1.7.0へ。FAIL／NOT_RUNの場合は従来方式と旧導入版を維持。既存ID・fileId・履歴を保持"
         },
         {
           "target": "ツール実体",
-          "kind": "環境依存",
-          "detail": "配置と実行コマンドは導入先環境に合わせて用意する。個人環境固有のパスを標準にせず、用意できない環境では従来方式を続けNOT_RUNと記録"
+          "kind": "正本参照",
+          "detail": "ダッシュボード生成は共有KB skills/html-report（Playbook＋render_report.py等）と本リポジトリ skills/html-report/secretary_dashboard.py、索引チェック／システム図は本リポジトリ scripts/secretary_checks.py を正本とし、実取得して再利用する。各AIの再開発と個人環境固有パスへの依存を禁止。取得・実行・Playbook保存読戻しがFAIL／NOT_RUNの場合は従来方式と旧導入版を維持"
         }
       ],
       "instruction_url": "https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/blob/main/docs/updates/upgrade-1.6.0-to-1.7.0.md"
