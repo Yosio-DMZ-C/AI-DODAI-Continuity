@@ -28,12 +28,15 @@ import datetime
 import hashlib
 import json
 import pathlib
+import re
 import sys
 from html import escape
 
 
 def index_check(records, idx_text):
     """List Playbook/tool records not referenced (by id or fileId) in the index."""
+    # Complete identifier tokens prevent false positives from similar IDs.
+    index_ids = set(re.findall(r"(?<![\w-])[A-Za-z0-9][\w-]*(?![\w-])", idx_text))
     missing = []
     for r in records:
         title = r.get("title") or ""
@@ -44,9 +47,9 @@ def index_check(records, idx_text):
                  or path.startswith("70_scripts/"))
         if not is_pb:
             continue
-        if r.get("id") and r["id"] in idx_text:
+        if r.get("id") and str(r["id"]) in index_ids:
             continue
-        if r.get("fileId") and r["fileId"] in idx_text:
+        if r.get("fileId") and str(r["fileId"]) in index_ids:
             continue
         missing.append({"id": r.get("id"), "path": path, "title": title})
     return missing
