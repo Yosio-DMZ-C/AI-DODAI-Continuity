@@ -1,6 +1,6 @@
 # AD&C（AI-DODAI & Continuity）設計・構築運用指示書 — 一般配布版
 
-- 配布版：1.6.0（2026-11-19：AI横断の任意メモリ・持続指示カプセルと、Playbook現行正本への軽量発見経路を追加）
+- 配布版：1.7.0（2026-12-25：秘書標準の看板方式ダッシュボード生成と索引チェック／システム図ツールを追加）
 - 運用方針追補（2026-11-16・既存版の最小補正）：**AD&Cはアジャイルで実施する。Draftは本人が明示指定したときだけ作る。** 原則として権限内の小さな実装→実物の読戻し→効果を実測→問題箇所のみ修正し、利用者が使える成果まで進める。未完了・未検証は既存案件へ記録・必要な担当へ委任し、Draft保管だけで完了とはしない。既存Draft履歴と正式採用の区別を保持し、公開・課金・削除・機密送信・重大不可逆変更の実際の権限境界は対象操作だけ守る。初回の保存先選択・導入承認と既存KBの無断更新禁止は維持する。
 - 訂正（2026-11-01）：第20章の初回 `ADNC_INSTALLER_VERSION` に残っていた旧値1.5.3を当時の配布版1.5.6に訂正。仕様追加・既存KBの無断更新なし。
 - コンセプト副題：AgentOS-C（AIをエージェントにするOS）。旧製品名を思想の呼称として残すが、現行正式名称・インストーラーの版管理はAD&C。PC向けの実OSや独立エージェント実行基盤ではない。既存ファイル名・URL・歴史的原文は変更しない。
@@ -128,7 +128,7 @@ AD&C（AI-DODAI & Continuity）は、専門家の知識や手順を誰もが使�
 
 ### 導入済みKBの更新入口（詳細は別ファイル）
 
-初回構築時、既存`START_HERE.md`の冒頭に**`ADNC_INSTALLER_VERSION: 1.6.0`**と、公開の固定入口`ADNC_UPDATE_RUNBOOK: https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/blob/main/docs/updates/UPDATE.md`を記録する。`ADNC_UPDATE_MANIFEST`（[LATEST.json](updates/LATEST.json)）も併記する。KBの設計版・schema_version・各レコードrevisionとは混同しない。旧KB（導入版不明）にこの数値を後付けしてはならない。旧KBは[ADOPT_LEGACY.md](updates/ADOPT_LEGACY.md)の互換レイヤーだけを提案し、正式導入版の更新と区別する。
+初回構築時、既存`START_HERE.md`の冒頭に**`ADNC_INSTALLER_VERSION: 1.7.0`**と、公開の固定入口`ADNC_UPDATE_RUNBOOK: https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/blob/main/docs/updates/UPDATE.md`を記録する。`ADNC_UPDATE_MANIFEST`（[LATEST.json](updates/LATEST.json)）も併記する。KBの設計版・schema_version・各レコードrevisionとは混同しない。旧KB（導入版不明）にこの数値を後付けしてはならない。旧KBは[ADOPT_LEGACY.md](updates/ADOPT_LEGACY.md)の互換レイヤーだけを提案し、正式導入版の更新と区別する。
 
 利用者が「アップデートして」と依頼した場合は、**更新専用実行正本[UPDATE.md](updates/UPDATE.md)を最初から実取得して実行**。この本文を更新手順書として代用しない。秘書の日次読取確認は[DAILY_CHECK.md](updates/DAILY_CHECK.md)を参照し、自動更新はしない。
 
@@ -798,7 +798,7 @@ AIは、考察を広げず、次のような短い選択肢を提示する。
 #### 初回
 
 1. AIが正本構造、START_HERE、BUILD_PLAN、registry、必要なKnowledge / Context / Skill等を自動生成する。 
-   - START_HEREに導入版 `ADNC_INSTALLER_VERSION: 1.6.0`（本書冒頭の配布版・`LATEST.json` と一致することを照合し、矛盾があれば保存を止める）、`ADNC_EXECUTION_STANDARD`（[共通実行標準](PROJECT_EXECUTION_STANDARD.md)の個別URL）、公開の `ADNC_UPDATE_RUNBOOK`（上記UPDATE.mdの個別URL）、`ADNC_UPDATE_MANIFEST`（LATEST.jsonの個別URL）を短く記録する。導入版不明の旧KBでは新規導入済みと偽らず、専用の互換ガイドに従う。既存KBは作り直さず、既存のIDと記録を保護する。
+   - START_HEREに導入版 `ADNC_INSTALLER_VERSION: 1.7.0`（本書冒頭の配布版・`LATEST.json` と一致することを照合し、矛盾があれば保存を止める）、`ADNC_EXECUTION_STANDARD`（[共通実行標準](PROJECT_EXECUTION_STANDARD.md)の個別URL）、公開の `ADNC_UPDATE_RUNBOOK`（上記UPDATE.mdの個別URL）、`ADNC_UPDATE_MANIFEST`（LATEST.jsonの個別URL）を短く記録する。導入版不明の旧KBでは新規導入済みと偽らず、専用の互換ガイドに従う。既存KBは作り直さず、既存のIDと記録を保護する。
 2. 生成物の構造・ID・参照・表示をレビューする。
 3. 可能なら1つの `AgentOS-C_initial.zip` にまとめる。ZIPを扱えない環境では、相対パス・各ファイル全文・固定IDを含む単一Markdown/TXTにまとめる。
 4. 受渡し前に成果物を読戻し、件数、NodeID、本文欠落、参照、構造、文字化け、可能ならhashを検査する。内容を完全復元できない出力を「全件バックアップ」と表現しない。
