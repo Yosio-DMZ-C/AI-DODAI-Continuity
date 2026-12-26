@@ -6,7 +6,8 @@ on:
     paths:
       - 'docs/AgentOS-C_設計・構築運用指示書_一般配布版.md'
       - '.github/workflows/publish-guides.yml'
-      - 'scripts/build_offline_installer.py'
+      - 'scripts/*.py'
+      - 'skills/html-report/secretary_dashboard.py'
       - 'docs/PROJECT_EXECUTION_STANDARD.md'
       - 'docs/updates/**'
       - 'docs/OFFLINE_INSTALLER.md'
@@ -27,6 +28,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs:
+      core: ${{ steps.sources.outputs.core }}
+      shared: ${{ steps.sources.outputs.shared }}
     steps:
       - name: Check out current main
         uses: actions/checkout@v4
@@ -41,6 +45,11 @@ jobs:
           ref: main
           path: vendor/shared-kb
           persist-credentials: false
+
+      - id: sources
+        run: |
+          echo "core=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "shared=$(git -C vendor/shared-kb rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Prepare Markdown downloads
         shell: bash
@@ -124,3 +133,83 @@ jobs:
           echo 'PASS: unified guide + offline ZIP + Markdown fallback; legacy free guide remains a retirement notice; SHA-256 Release readback matches'
           printf 'Offline ZIP: https://github.com/%s/releases/download/%s/%s\n' "$GH_REPO" "$tag" "$offline_zip"
           printf 'Offline Markdown: https://github.com/%s/releases/download/%s/%s\n' "$GH_REPO" "$tag" "$offline_md"
+
+  check-kits:
+    needs: publish
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.core }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yosio-DMZ-C/AD-C-Shared-Knowledge
+          ref: ${{ needs.publish.outputs.shared }}
+          path: vendor/shared-kb
+          persist-credentials: false
+      - name: Prepare synthetic checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openscad python3-pil
+      - name: Compare extracted kits with individual sources
+        run: |
+          /usr/bin/python3 scripts/build_offline_installer.py --playbooks --outdir kits
+          /usr/bin/python3 scripts/test_playbook_packages.py kits
+
+  publish-kits:
+    needs: [publish, check-kits]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.core }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yosio-DMZ-C/AD-C-Shared-Knowledge
+          ref: ${{ needs.publish.outputs.shared }}
+          path: vendor/shared-kb
+          persist-credentials: false
+      - name: Rebuild from the same two commits without running shared tools
+        run: python3 scripts/build_offline_installer.py --playbooks --outdir kits
+      - name: Upload and independently download the Release bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload guides-current kits/*.zip --clobber
+          gh release download guides-current -p 'ADNC_*.zip' -D readback
+          for f in kits/*.zip; do cmp "$f" "readback/${f##*/}"; done
+          python3 scripts/build_offline_installer.py --verify-playbooks --outdir readback
+
+  use-published-kits:
+    needs: [publish, publish-kits]
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.core }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yosio-DMZ-C/AD-C-Shared-Knowledge
+          ref: ${{ needs.publish.outputs.shared }}
+          path: vendor/shared-kb
+          persist-credentials: false
+      - name: Prepare synthetic checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openscad python3-pil
+      - name: Download again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download guides-current -p 'ADNC_*.zip' -D readback
+      - name: Run only verified packages on synthetic inputs
+        run: /usr/bin/python3 scripts/test_playbook_packages.py readback

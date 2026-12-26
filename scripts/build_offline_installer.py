@@ -163,4 +163,12 @@ AgentOS-Cは旧名称の履歴と設計上の副題として残す呼称で、�
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--outdir", type=Path, default=ROOT / "dist")
-    build(parser.parse_args().outdir)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--playbooks", action="store_true")
+    mode.add_argument("--verify-playbooks", action="store_true")
+    args = parser.parse_args()
+    if args.playbooks or args.verify_playbooks:
+        from playbook_packages import packages
+        packages(ROOT, args.outdir, sha, args.verify_playbooks)
+    else:
+        build(args.outdir)
