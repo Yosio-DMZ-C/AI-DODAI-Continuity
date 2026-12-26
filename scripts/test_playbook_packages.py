@@ -1,4 +1,5 @@
 """Run against an empty extraction and an independent per-file source copy."""
+import hashlib
 import json
 import shutil
 import subprocess
@@ -76,6 +77,7 @@ def main(folder):
         raise AssertionError(bad)
     packages(ROOT, folder, sha, verify=True)
     failures = []
+    total = 0
     for name in selections():
         try:
             with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
@@ -89,13 +91,20 @@ def main(folder):
                         dst = Path(b)/p
                         dst.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copyfile(src/p, dst)
-                        assert sha(dst.read_bytes()) == row["sha256"]
-                x, y = trial(name, Path(a)), trial(name, Path(b))
+                        data = dst.read_bytes()
+                        assert sha(data) == row["sha256"]
+                        assert hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == row["blob"]
+                        total += 1
+                start = time.monotonic()
+                x = trial(name, Path(a))
+                runtime = (time.monotonic()-start)*1000
+                y = trial(name, Path(b))
                 assert x and x == y, (x[:100], y[:100])
-                print("MATCH", name, round(elapsed, 2), "ms", len(x), sha(x))
+                print("MATCH", name, round(elapsed, 2), "ms", len(x), sha(x), "trial_ms", round(runtime, 2))
         except Exception as exc:
             print("FAIL", name, exc)
             failures.append(name)
+    print("Source blobs checked:", total)
     if failures:
         raise SystemExit(str(failures))
 
