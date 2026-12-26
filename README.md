@@ -6,6 +6,8 @@
 
 > **AIを替えても、冒険は続く。**
 
+**手順と道具を一度で揃える** → [目的別Playbook ZIP・動作条件・復旧](docs/OFFLINE_INSTALLER.md#playbook-zips)（導入済みの方も利用可）。
+
 **📝 開発の記録・実践ブログ：** [Campsite7｜AD&C開発の記事一覧](https://campsite7.jp/category/memorandum/adc%E9%96%8B%E7%99%BA/) — 開発日誌、試行錯誤、実例を公開しています。技術仕様・現行の採用済み手順は、このGitHubと各Playbookを正本としてください。
 
 **コンセプト副題：AgentOS-C（AIをエージェントにするOS）**。かつての製品名を思想の呼称として残します。正式名称・インストーラー版・新規KBの表記は**AD&C**に統一し、実際のPC向けOSや別のAIエージェント実行基盤を意味しません。旧ファイル名・URL・歴史的資料は互換性のため維持します。

@@ -47,3 +47,44 @@
 正式製品名は**AD&C**。**AgentOS-C（AIをエージェントにするOS）**は旧名としての履歴と、設計思想を示す副題として残します。これはOSソフトウェアの配布・システム権限取得・新しいLLMランタイム提供を意味しません。旧名入りの互換ファイル名や歴史資料を一斉削除・改名せず、公開インストーラーを1本に維持します。
 
 GitHub Releaseの`guides-current`に、既存の共通ガイドと旧無料ガイド廃止案内に加えて、ZIP／単一Markdownを自動更新・再公開します。直接リンクは固定ですが、更新後の同梱版・SHAはManifestに記録します。会社の情報セキュリティ規則、Web・ダウンロード制限、ファイル検査・添付制約を迂回しません。
+
+## Playbook ZIPs
+
+必要な行の左端から1個取得します。Git正本の公開部分をまとめたスナップショットです。元の採用・試用区分を維持し、正式Activeへの昇格や自動導入は行いません。単体利用できるチャット引継ぎ・買い物・サードパーティ選定は[従来の個別入口](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge)から。
+
+| 一括取得 | 正本・個別復旧 | 主な外部条件 |
+|---|---|---|
+| [秘書・HTMLレポート](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_html-report.zip) | [skills/html-report/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/html-report/SKILL.md) | JST tzdata、本人認可済み入力のみ。PDF任意: Playwright + Chromium・日本語フォント、検査はPyMuPDF、秘書代替はReportLab |
+| [開発調査・作成改訂・同期差分](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_development-research.zip) | [skills/development-research/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/development-research/SKILL.md) | 同期の実反映には対象Git作業コピーと書込許可。外部照合は通信許可 |
+| [環境構築・端末復旧](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_environment-setup.zip) | [skills/development-research/playbooks/ENVIRONMENT_SETUP.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/development-research/playbooks/ENVIRONMENT_SETUP.md) | 端末・OS別の道具と変更権限は個別確認。例は架空設定のみ |
+| [ループ開発](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_loop-development.zip) | [skills/loop-development/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/loop-development/SKILL.md) | 外部反復には対象別許可 |
+| [標準コミュニケーション](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_communication-navigation.zip) | [skills/communication-navigation/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/communication-navigation/SKILL.md) | 試験用request.jsonを {"WHAT":"架空"} で新規作成。UIはホスト依存 |
+| [山歩き](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_hiking-route-search.zip) | [skills/hiking-route-search/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/hiking-route-search/SKILL.md) | 実行時に最新地図・気象・規制情報を別途確認 |
+| [旧形式データ復旧](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_legacy-data-recovery.zip) | [skills/legacy-data-recovery/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/legacy-data-recovery/SKILL.md) | 許可されたJTD複製のみ。原本保全 |
+| [組織PJ管理](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_project-management.zip) | [skills/project-management/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/project-management/SKILL.md) | 組織KB権限・正本指定。PDF任意: Playwright + Chromium・日本語フォント、検査はPyMuPDF、秘書代替はReportLab |
+| [ガイド・報告の統一](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_visual-docs.zip) | [skills/visual-docs/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/visual-docs/SKILL.md) | PDF任意: Playwright + Chromium・日本語フォント、検査はPyMuPDF、秘書代替はReportLab |
+| [設計インタビュー](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_design-interview.zip) | [skills/design-interview/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/design-interview/SKILL.md) | 標準ライブラリ |
+| [文書制作](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_document-authoring.zip) | [skills/document-authoring/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/document-authoring/SKILL.md) | 納品形式に応じOfficeまたはDocs権限・利用可能な素材 |
+| [スタイル構築](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_style-bootstrap.zip) | [skills/style-bootstrap/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/style-bootstrap/SKILL.md) | 許諾済み見本 |
+| [動画制作・サムネイル](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_video-production-setup.zip) | [skills/video-production-setup/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/video-production-setup/SKILL.md) | Pillow、Noto Sans CJK Bold、許諾済み素材とmanifest。動画出力は別途編集環境 |
+| [3D実用品・部品](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_3d-print-practical.zip) | [skills/3d-print-practical/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/3d-print-practical/SKILL.md) | OpenSCAD CLI。全形状のverify.pyはtrimesh、numpy等が必要。試用、印刷前に寸法検査 |
+
+### 利用と復旧
+
+1. 組織標準と持込・持出の許可を確認。取得・展開と実行許可は別です。[Release](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/tag/guides-current)の対象ファイルのSHA-256と手元の値を照合し、空のフォルダへ展開します。
+2. `00_READ_ME_FIRST.md` と `MANIFEST.json` の入口・個別条件・正本commitを確認。実行時はPython 3.11以上推奨。外部環境、認証、案件の原本、非公開素材は別途用意。編集用参照や別業務への分岐は必要時に取得します。
+3. 許可後に同梱例と本文の検収を実行し、結果・未実施・次の一手を既存案件に返します。同期は開発調査ZIP直下で `python3 scripts/sync_playbook_shared.py --check`。実反映は別途認可されたGit作業コピーで行います。
+4. 不一致・欠落なら停止。再取得は原則1回。manifestの各 `repository` の `commit` から `path` を復元し、個別SHA-256を照合。最新版が必要ならリンク先mainとの差分も確認します。旧版の正常な作業先を保全してください。
+
+### 作成・更新担当
+
+[既存生成器](../scripts/build_offline_installer.py)の通常呼出しは導入キット専用です。専門ZIPは[選択関数](../scripts/playbook_packages.py)の明示パスを再利用。依存を増減したら同じ箇所と[合成試験](../scripts/test_playbook_packages.py)を更新し、公開条件・秘密・実データの混入を差分レビュー。共有部品の参照先を含め全件を再生成します。公開Gitのコミット済みファイルのみが対象です。
+
+本体と共有KBをそれぞれ本体直下と `vendor/shared-kb` に独立してチェックアウトし、新しい出力先で実行します。全件検査にはPillow・OpenSCAD CLIも必要です。
+
+```sh
+python3 scripts/build_offline_installer.py --playbooks --outdir kits
+python3 scripts/test_playbook_packages.py kits
+```
+
+本体側の対象パスのmain反映で[既存の配布Action](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/actions/workflows/publish-guides.yml)が起動します。共有KBのみの変更時は同Actionをmainから手動実行します。リポジトリ横断の書込鍵は不要です。事前比較、Releaseの再取得・バイト照合、再取得版の隔離試験まで確認します。失敗時は該当ジョブを確認し、誤った変更だけを修正して再実行してください。導入キットの成功だけで専門ZIPの成功とは判定しません。
