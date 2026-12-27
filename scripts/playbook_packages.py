@@ -15,6 +15,9 @@ WORKSHOP = MODEL + ["templates/playbook_workshop.py", "templates/check_designer_
 STYLE = ["assets/ppt_icon_reference_sheet.svg", "assets/ADNC_COMMON_GRAPHIC_STYLE_v1.0.md",
          "skills/video-production-setup/PRODUCTION_ASSETS_GENERAL_SPEC_v0.1.md"]
 ENV = "skills/development-research/playbooks/ENVIRONMENT_SETUP.md"
+COMM = "skills/communication-navigation/SKILL.md"
+LOOP = "skills/loop-development/SKILL.md"
+RECOVERY = [COMM, LOOP, ENV]
 DIFF = "skills/markdown-auto-pilot/check_playbook_diff.py"
 SYNC = ["scripts/sync_playbook_shared.py", "docs/DEVELOPMENT_WORKFLOW_PRACTICES.md",
         "skills/document-authoring/SKILL.md", "skills/video-production-setup/SKILL.md",
@@ -30,6 +33,8 @@ def selections():
 
     def add(name, extra, check, needs="", core=(), entry=None):
         entry = entry or f"skills/{name}/SKILL.md"
+        if name in ("development-research", "environment-setup", "loop-development", "communication-navigation"):
+            extra = list(dict.fromkeys([*extra, *[p for p in RECOVERY if p != entry]]))
         kits[name] = (entry, [entry, *extra, "LICENSE.md"], [*core, "LICENSE"] if core else [], needs, check)
 
     add("html-report", REPORT + [HTML+"secretary_runtime.py"],
@@ -110,6 +115,8 @@ def payload(root, name, sha):
 
 [実行入口]({entry})。原文の採用・試用区分、組織標準、利用条件と権限を維持。取得・展開は実行承認を兼ねません。
 {requirements}
+
+対象キットに共通復帰資料が同梱されている場合は、標準コミュニケーション・ループ・環境構築の必要箇所をローカル参照できます。モデルへの適用と実行認可は別に検収します。
 
 許可後、展開先直下での確認例
 ```

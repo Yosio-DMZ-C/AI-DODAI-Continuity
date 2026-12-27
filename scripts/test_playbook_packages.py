@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from build_offline_installer import ROOT, sha
-from playbook_packages import CORE, packages, selections, validate
+from playbook_packages import CORE, RECOVERY, packages, selections, validate
 
 
 def trial(name, cwd):
@@ -85,6 +85,9 @@ def main(folder):
                 with zipfile.ZipFile(folder/f"ADNC_{name}.zip") as z:
                     z.extractall(a)
                     elapsed = (time.monotonic()-start)*1000
+                    if name in ("development-research", "environment-setup", "loop-development", "communication-navigation"):
+                        assert all(p in z.namelist() for p in RECOVERY), name
+                        assert all((Path(a)/p).is_file() for p in RECOVERY), name
                     for row in json.loads(z.read("MANIFEST.json"))["files"]:
                         p = row["path"]
                         src = ROOT if row["repository"] == CORE else ROOT/"vendor/shared-kb"

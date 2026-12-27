@@ -69,6 +69,8 @@ GitHub Releaseの`guides-current`に、既存の共通ガイドと旧無料ガ�
 | [動画制作・サムネイル](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_video-production-setup.zip) | [skills/video-production-setup/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/video-production-setup/SKILL.md) | Pillow、Noto Sans CJK Bold、許諾済み素材とmanifest。動画出力は別途編集環境 |
 | [3D実用品・部品](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/download/guides-current/ADNC_3d-print-practical.zip) | [skills/3d-print-practical/SKILL.md](https://github.com/Yosio-DMZ-C/AD-C-Shared-Knowledge/blob/main/skills/3d-print-practical/SKILL.md) | OpenSCAD CLI。全形状のverify.pyはtrimesh、numpy等が必要。試用、印刷前に寸法検査 |
 
+開発調査・環境構築・ループ開発・標準コミュニケーションの各ZIPは、共通の判断・復帰に必要な上記3 Playbook本文を相互参照用に同梱します。ローカル配置・更新は環境構築本文「ローカルPlaybookの配置・更新と復帰」を使用し、同梱・検査・実際のAI利用は別判定します。
+
 ### 利用と復旧
 
 1. 組織標準と持込・持出の許可を確認。取得・展開と実行許可は別です。[Release](https://github.com/Yosio-DMZ-C/AI-DODAI-Continuity/releases/tag/guides-current)の対象ファイルのSHA-256と手元の値を照合し、空のフォルダへ展開します。
