@@ -20,6 +20,7 @@ LOOP = "skills/loop-development/SKILL.md"
 RECOVERY = [COMM, LOOP, ENV]
 DIFF = "skills/markdown-auto-pilot/check_playbook_diff.py"
 SYNC = ["scripts/sync_playbook_shared.py", "docs/DEVELOPMENT_WORKFLOW_PRACTICES.md",
+        "skills/development-research/cases/chatgpt-gdrive-native-doc-20261009.md",
         "skills/document-authoring/SKILL.md", "skills/video-production-setup/SKILL.md",
         "skills/style-bootstrap/SKILL.md", DIFF]
 PDF = "PDF任意: Playwright + Chromium・日本語フォント、検査はPyMuPDF、秘書代替はReportLab"
@@ -45,7 +46,7 @@ def selections():
         "同期の実反映には対象Git作業コピーと書込許可。外部照合は通信許可",
         ["scripts/check_kb.py", "scripts/test_check_kb.py", "scripts/adnc_resume_preflight.py"])
     add("environment-setup", ["skills/development-research/SKILL.md",
-        "skills/development-research/cases/chatgpt-gdrive-native-doc-20261009.md", "templates/settings_tool_example.py",
+        "templates/settings_tool_example.py",
         "skills/development-research/standards/OneShot_Standard_v1.md", DIFF],
         "python3 templates/settings_tool_example.py init sample",
         "端末・OS別の道具と変更権限は個別確認。例は架空設定のみ", ["docs/PROJECT_EXECUTION_STANDARD.md"], ENV)
